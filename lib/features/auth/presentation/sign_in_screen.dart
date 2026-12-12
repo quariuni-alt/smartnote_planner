@@ -132,7 +132,6 @@ class _SignInScreenState extends State<SignInScreen> {
   }
 }
 
-/// Gợi ý tài khoản dùng thử — chỉ hiện khi đang dùng bản giả lập.
 class _DemoHint extends StatelessWidget {
   const _DemoHint();
 

@@ -89,7 +89,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Thanh trên cùng: logo + bỏ qua
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 12, 12, 0),
               child: Row(
@@ -123,7 +122,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
             ),
 
-            // Nội dung giới thiệu
             Expanded(
               child: PageView.builder(
                 controller: _controller,
@@ -133,7 +131,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               ),
             ),
 
-            // Chấm chỉ trang
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(_pages.length, (i) {
@@ -151,7 +148,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
               }),
             ),
 
-            // Nút hành động
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 28, 24, 16),
               child: Column(
@@ -216,7 +212,6 @@ class _OnboardView extends StatelessWidget {
   }
 }
 
-/// Minh họa vẽ bằng widget (không cần file ảnh).
 class _Illustration extends StatelessWidget {
   const _Illustration({required this.page, required this.size});
 
@@ -231,7 +226,6 @@ class _Illustration extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          // Vòng tròn nền
           Container(
             width: size,
             height: size,
@@ -248,7 +242,6 @@ class _Illustration extends StatelessWidget {
               color: page.color.withValues(alpha: 0.14),
             ),
           ),
-          // Thẻ icon chính
           Container(
             width: size * 0.42,
             height: size * 0.42,
@@ -265,7 +258,6 @@ class _Illustration extends StatelessWidget {
             ),
             child: Icon(page.icon, color: Colors.white, size: size * 0.22),
           ),
-          // Chip nổi
           Positioned(
             top: size * 0.12,
             left: 0,

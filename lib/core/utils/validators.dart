@@ -1,4 +1,3 @@
-/// Các hàm kiểm tra dữ liệu nhập cho form.
 abstract final class Validators {
   static final _emailRegex = RegExp(r'^[\w.+-]+@[\w-]+(\.[\w-]+)+$');
 
@@ -12,7 +11,6 @@ abstract final class Validators {
   static String? password(String? value) {
     final v = value ?? '';
     if (v.isEmpty) return 'Vui lòng nhập mật khẩu';
-    // Firebase Auth yêu cầu tối thiểu 6 ký tự.
     if (v.length < 6) return 'Mật khẩu phải có ít nhất 6 ký tự';
     return null;
   }

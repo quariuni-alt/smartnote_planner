@@ -1,6 +1,5 @@
 import 'dart:async';
 
-/// Thông tin người dùng đã đăng nhập.
 class AppUser {
   const AppUser({required this.uid, required this.email, this.displayName});
 
@@ -9,7 +8,6 @@ class AppUser {
   final String? displayName;
 }
 
-/// Lỗi xác thực kèm thông báo tiếng Việt để hiển thị cho người dùng.
 class AuthException implements Exception {
   const AuthException(this.message);
   final String message;
@@ -18,11 +16,6 @@ class AuthException implements Exception {
   String toString() => message;
 }
 
-/// Hợp đồng chung cho dịch vụ xác thực.
-///
-/// Hiện tại app dùng [MockAuthService] để chạy giao diện khi chưa nối Firebase.
-/// Khi cấu hình Firebase xong, chỉ cần tạo `FirebaseAuthService implements AuthService`
-/// và thay ở `AuthService.instance` — các màn hình không cần sửa.
 abstract class AuthService {
   static AuthService instance = MockAuthService();
 
@@ -42,9 +35,6 @@ abstract class AuthService {
   Future<void> signOut();
 }
 
-/// Bản giả lập lưu trong bộ nhớ (mất khi tắt app) — chỉ dùng để phát triển UI.
-///
-/// Tài khoản dùng thử: `demo@smartnote.app` / `123456`.
 class MockAuthService implements AuthService {
   final _accounts = <String, ({String password, String name})>{
     'demo@smartnote.app': (password: '123456', name: 'Sinh viên HUTECH'),
@@ -109,7 +99,6 @@ class MockAuthService implements AuthService {
   @override
   Future<void> sendPasswordResetEmail(String email) async {
     await Future<void>.delayed(_latency);
-    // Firebase không tiết lộ email có tồn tại hay không, bản giả lập cũng vậy.
   }
 
   @override

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Nút chính có trạng thái đang tải.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,

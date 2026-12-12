@@ -4,8 +4,6 @@ import '../../../app/routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../auth/data/auth_service.dart';
 
-/// Khung chính sau khi đăng nhập với 3 tab: Lịch trình, Ghi chú, Cá nhân.
-/// Nội dung từng tab sẽ được xây dựng ở các bước tiếp theo.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 

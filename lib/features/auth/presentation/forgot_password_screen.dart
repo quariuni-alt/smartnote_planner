@@ -24,7 +24,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // Điền sẵn email người dùng đã gõ ở màn Đăng nhập (nếu có).
     if (!_prefilled) {
       final arg = ModalRoute.of(context)?.settings.arguments;
       if (arg is String) _emailCtrl.text = arg;

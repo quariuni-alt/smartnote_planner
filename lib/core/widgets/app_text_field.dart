@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Ô nhập liệu có nhãn phía trên, hỗ trợ ẩn/hiện mật khẩu.
 class AppTextField extends StatefulWidget {
   const AppTextField({
     super.key,

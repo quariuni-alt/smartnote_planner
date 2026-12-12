@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 
-/// Logo ứng dụng dạng ô vuông bo góc có gradient.
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key, this.size = 64});
 
@@ -33,7 +32,6 @@ class AppLogo extends StatelessWidget {
   }
 }
 
-/// Phần đầu trang dùng chung cho các màn hình xác thực.
 class AuthHeader extends StatelessWidget {
   const AuthHeader({super.key, required this.title, required this.subtitle});
 
@@ -56,7 +54,6 @@ class AuthHeader extends StatelessWidget {
   }
 }
 
-/// Dòng "Chưa có tài khoản? Đăng ký" ở cuối form.
 class AuthSwitchPrompt extends StatelessWidget {
   const AuthSwitchPrompt({
     super.key,

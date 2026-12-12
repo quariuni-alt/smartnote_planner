@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Bảng màu chung của SmartNote & Planner.
 abstract final class AppColors {
-  static const primary = Color(0xFF4F46E5); // Indigo
+  static const primary = Color(0xFF4F46E5);
   static const primaryDark = Color(0xFF3730A3);
-  static const secondary = Color(0xFF06B6D4); // Cyan
-  static const accent = Color(0xFFF59E0B); // Amber - dùng cho ghi chú
+  static const secondary = Color(0xFF06B6D4);
+  static const accent = Color(0xFFF59E0B);
 
   static const background = Color(0xFFF7F7FB);
   static const surface = Colors.white;
