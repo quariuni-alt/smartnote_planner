@@ -6,6 +6,7 @@ import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/auth_widgets.dart';
 import '../../../core/widgets/primary_button.dart';
+import '../../../core/sync/sync_service.dart';
 import '../data/auth_service.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -38,11 +39,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
     setState(() => _loading = true);
     try {
-      await AuthService.instance.signUp(
+      final user = await AuthService.instance.signUp(
         displayName: _nameCtrl.text,
         email: _emailCtrl.text,
         password: _passwordCtrl.text,
       );
+      await SyncService.instance.startForUser(user);
       if (!mounted) return;
       Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (_) => false);
     } on AuthException catch (e) {

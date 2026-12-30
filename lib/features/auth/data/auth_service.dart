@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'user_repository.dart';
+
 class AppUser {
   const AppUser({required this.uid, required this.email, this.displayName});
 
@@ -72,6 +74,9 @@ class MockAuthService implements AuthService {
       displayName: account.name,
     );
     _setUser(user);
+    try {
+      await UserRepository().upsertUser(user);
+    } catch (_) {}
     return user;
   }
 
@@ -93,6 +98,9 @@ class MockAuthService implements AuthService {
       displayName: displayName.trim(),
     );
     _setUser(user);
+    try {
+      await UserRepository().upsertUser(user);
+    } catch (_) {}
     return user;
   }
 

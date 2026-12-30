@@ -2,6 +2,8 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../../core/database/database_helper.dart';
 import '../../../core/database/database_tables.dart';
+import '../../auth/data/auth_service.dart';
+import '../../auth/data/user_repository.dart';
 import '../domain/schedule_item.dart';
 
 class ScheduleRepository {
@@ -10,7 +12,24 @@ class ScheduleRepository {
 
   final DatabaseHelper _dbHelper;
 
+  Future<ScheduleItem?> getById(String id) async {
+    final db = await _dbHelper.database;
+    final rows = await db.query(
+      DatabaseTables.schedules,
+      where: '${DatabaseTables.colId} = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : ScheduleItem.fromMap(rows.first);
+  }
+
   Future<void> save(ScheduleItem item) async {
+    final user = AuthService.instance.currentUser;
+    if (user?.uid == item.userId) {
+      try {
+        await UserRepository().upsertUser(user!);
+      } catch (_) {}
+    }
     final db = await _dbHelper.database;
     await db.insert(
       DatabaseTables.schedules,

@@ -11,7 +11,7 @@ class DatabaseHelper {
 
   DatabaseHelper._raw(this._databaseFactory, this._customPath);
 
-  static final DatabaseHelper instance = DatabaseHelper._internal();
+  static DatabaseHelper instance = DatabaseHelper._internal();
 
   factory DatabaseHelper.inMemory({required DatabaseFactory databaseFactory}) {
     return DatabaseHelper._internal(

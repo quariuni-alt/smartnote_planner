@@ -22,17 +22,29 @@ class UserRepository {
       limit: 1,
     );
 
-    final createdAt = existing.isNotEmpty
-        ? existing.first[DatabaseTables.colCreatedAt] as int
-        : timestamp;
+    final email = user.email.trim().toLowerCase();
+
+    if (existing.isNotEmpty) {
+      await db.update(
+        DatabaseTables.users,
+        {
+          DatabaseTables.colEmail: email,
+          DatabaseTables.colDisplayName: user.displayName,
+          DatabaseTables.colUpdatedAt: timestamp,
+        },
+        where: '${DatabaseTables.colUid} = ?',
+        whereArgs: [user.uid],
+      );
+      return;
+    }
 
     await db.insert(DatabaseTables.users, {
       DatabaseTables.colUid: user.uid,
-      DatabaseTables.colEmail: user.email.trim().toLowerCase(),
+      DatabaseTables.colEmail: email,
       DatabaseTables.colDisplayName: user.displayName,
-      DatabaseTables.colCreatedAt: createdAt,
+      DatabaseTables.colCreatedAt: timestamp,
       DatabaseTables.colUpdatedAt: timestamp,
-    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }, conflictAlgorithm: ConflictAlgorithm.abort);
   }
 
   Future<AppUser?> getUserByUid(String uid) async {

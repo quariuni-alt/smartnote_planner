@@ -2,6 +2,8 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../../core/database/database_helper.dart';
 import '../../../core/database/database_tables.dart';
+import '../../auth/data/auth_service.dart';
+import '../../auth/data/user_repository.dart';
 import '../domain/note_item.dart';
 
 class NoteRepository {
@@ -10,7 +12,24 @@ class NoteRepository {
 
   final DatabaseHelper _dbHelper;
 
+  Future<NoteItem?> getById(String id) async {
+    final db = await _dbHelper.database;
+    final rows = await db.query(
+      DatabaseTables.notes,
+      where: '${DatabaseTables.colId} = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
+    return rows.isEmpty ? null : NoteItem.fromMap(rows.first);
+  }
+
   Future<void> save(NoteItem note) async {
+    final user = AuthService.instance.currentUser;
+    if (user?.uid == note.userId) {
+      try {
+        await UserRepository().upsertUser(user!);
+      } catch (_) {}
+    }
     final db = await _dbHelper.database;
     await db.insert(
       DatabaseTables.notes,
